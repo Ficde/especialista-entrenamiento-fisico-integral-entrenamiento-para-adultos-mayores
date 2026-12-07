@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - MOD 4 ENTRENAMIENTO ADULTOS MAYORES Y CALIDAD DE VIDA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo: 4 ENTRENAMIENTO ADULTOS MAYORES Y CALIDAD DE VIDA</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">cambios fisiológicos en el envejecimiento, sarcopenia y dinapenia, manifestaciones de la fuerza muscular, equilibrio estático y dinámico, autonomía funcional en adultos mayores.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">atribución errónea de fatiga a la edad, sobreexigencia con inestabilidad, omisión de la individualización, mal control de caídas por factores ambientales e intrusismo profesional.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">adulto mayor con dificultad para levantarse de la silla, persona de 78 años con inseguridad al girar, adaptación de caminata en activo de 68 años y protocolo de seguridad ante mareos.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">confección de ficha de evaluación funcional, ejecución de sentadilla a silla, dosificación del ejercicio de remo con banda, técnica del semitándem y armado del plan preventivo de caídas.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: validaciones de texto simplificadas ===
+// ===== ACTIVIDADES =====
+        const modules = {
+            sintesis: [
+                {
+                    type: 'text',
+                    badge: "Fisiología del envejecimiento",
+                    title: "Modificaciones orgánicas progresivas",
+                    instruction: "Define las transformaciones biológicas del envejecimiento sobre los sistemas muscular, neuromuscular y articular.",
+                    tutor: "Considera que la reducción funcional no es homogénea y depende de la variabilidad individual del sujeto.",
+                    explanation: "Comprender las <strong>transformaciones</strong> en los sistemas <strong>neuromuscular</strong> y <strong>articular</strong> fundamenta el plan.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["transf", "neurom", "articu", "compre", "sistem", "fundam", "plan", "define", "biolog", "enveje"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: "Músculo y función",
+                    title: "Concepto de sarcopenia y dinapenia",
+                    instruction: "Clasifica las diferencias fisiológicas entre la pérdida de masa muscular y la pérdida de fuerza en el adulto mayor.",
+                    tutor: "Analiza por qué la disminución de fuerza se debe a factores neuromotores además del volumen muscular.",
+                    explanation: "Evaluar la <strong>masa</strong> y la <strong>fuerza</strong> permite identificar la presencia de <strong>dinapenia</strong> funcional.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["masa", "fuerza", "dinape", "evalua", "permit", "identi", "presen", "funcio", "clasif", "difere"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Manifestaciones motrices",
+                    title: "Expresiones de fuerza en la vida cotidiana",
+                    instruction: "Selecciona las tres acciones cotidianas que requieren niveles adecuados de producción de fuerza y potencia muscular.",
+                    items: [
+                        { text: "Levantarse de una silla baja o del retrete sin apoyo de brazos", correct: true },
+                        { text: "Subir tramos de escalones manteniendo el control corporal", correct: true },
+                        { text: "Transportar bolsas de compras o recipientes de peso moderado", correct: true },
+                        { text: "Permanecer inmóvil en cama durante períodos prolongados de reposo", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa levantarse de la silla, subir escaleras y cargar objetos cotidianos.",
+                    explanation: "Potenciar la <strong>fuerza</strong> en tareas diarias preserva la <strong>autonomía</strong> y el <strong>control</strong> motriz."
+                },
+                {
+                    type: 'text',
+                    badge: "Control postural",
+                    title: "Mecanismos del equilibrio estático y dinámico",
+                    instruction: "Detalla la interacción de los sistemas visual, vestibular y somatosensorial en la estabilidad del adulto mayor.",
+                    tutor: "Observa cómo la integración de información sensorial permite mantener el centro de masa sobre la base.",
+                    explanation: "La integración del sistema <strong>visual</strong>, <strong>vestibular</strong> y <strong>somatosensorial</strong> garantiza la estabilidad postural.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["visual", "vestib", "somato", "integr", "sistem", "garant", "estabi", "postur", "detall", "intera"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Independencia diaria",
+                    title: "Definición de autonomía funcional",
+                    instruction: "Completar la frase<br><br>La autonomía funcional es la capacidad de desenvolverse en las actividades de la vida diaria utilizando las capacidades _______ disponibles y respetando la ________ individual en un entorno ______.",
+                    blanks: ["físicas", "decisión", "seguro"],
+                    tutor: "Recuerda los tres componentes esenciales de la independencia en la tercera edad.",
+                    explanation: "Potenciar las capacidades <strong>físicas</strong>, respetar la <strong>decisión</strong> y asegurar un entorno <strong>seguro</strong> favorece la autonomía."
+                },
+                {
+                    type: 'text',
+                    badge: "Evaluación del movimiento",
+                    title: "Pruebas de alcances funcionales",
+                    instruction: "Expone la mecánica de evaluación al desplazar los brazos en distintas direcciones sin perder el soporte.",
+                    tutor: "Explica cómo medir el rango de movimiento seguro hacia adelante y los lados sin despegar los pies.",
+                    explanation: "Enseñar a <strong>desplazar</strong> los <strong>brazos</strong> manteniendo el <strong>soporte</strong> mide el control corporal.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["despla", "brazos", "soport", "ensena", "manten", "mide", "contro", "corpor", "expone", "mecani"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Patrones de marcha",
+                    title: "Fases y requerimientos del desplazamiento",
+                    instruction: "Identifica los tres componentes del ciclo de la marcha fundamentales para la movilidad en personas mayores.",
+                    items: [
+                        { text: "Fase de apoyo estable y transferencia del peso corporal", correct: true },
+                        { text: "Fase de balanceo con despegue seguro de la puntera del pie", correct: true },
+                        { text: "Coordinación neuromuscular para efectuar cambios de dirección", correct: true },
+                        { text: "Arrastre continuo de ambos pies sin separación de la superficie", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca el apoyo estable, el balanceo con despegue de puntera y los giros coordinados.",
+                    explanation: "Asegurar el <strong>apoyo</strong>, la fase de <strong>balanceo</strong> y la <strong>coordinación</strong> estabiliza la marcha."
+                },
+                {
+                    type: 'text',
+                    badge: "Progresión de apoyo",
+                    title: "Secuencia de posiciones de pies",
+                    instruction: "Describe la evolución desde la base de apoyo amplia hasta las posiciones de pies próximos y semitándem.",
+                    tutor: "Considera el incremento paulatino del desafío postural reduciendo la superficie de sustentación.",
+                    explanation: "Pasar de una base <strong>amplia</strong> a <strong>semitándem</strong> marca la <strong>evolución</strong> del equilibrio.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["amplia", "semita", "evoluc", "pasar", "base", "marca", "equili", "descri", "apoyo", "hasta"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Plasticidad en la tercera edad",
+                    title: "Adaptaciones neuromusculares al ejercicio",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "El entrenamiento de fuerza genera adaptaciones positivas en el sistema nervioso de adultos mayores", color: "green" },
+                        { text: "La edad cronológica avanzada impide lograr ganancias de masa y fuerza muscular", color: "red" },
+                        { text: "La velocidad de ejecución intencionada favorece el reclutamiento de unidades motoras rápidas", color: "green" },
+                        { text: "Todas las personas mayores deben realizar obligatoriamente ejercicios en posición tándem", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa el potencial adaptativo neuromuscular e individualidad en las posiciones de pies.",
+                    explanation: "Estimular el sistema <strong>nervioso</strong> demuestra <strong>plasticidad</strong> y permite progresos <strong>individuales</strong>."
+                },
+                {
+                    type: 'text',
+                    badge: "Tareas integradas",
+                    title: "Concatenación de fuerza y marcha",
+                    instruction: "Sintetiza la combinación de transporte de cargas ligeras con desplazamientos adaptados.",
+                    tutor: "Aborda la integración funcional de sostener un objeto mientras se camina por un recorrido libre.",
+                    explanation: "La <strong>combinación</strong> de <strong>cargas</strong> ligeras en <strong>desplazamientos</strong> diarios simula exigencias reales.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["combin", "cargas", "despla", "ligera", "diario", "simula", "exigen", "reales", "sintet", "transp"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            analisis: [
+                {
+                    type: 'text',
+                    badge: "Diagnósticos apresurados",
+                    title: "Error de achacar todo cansancio a la vejez",
+                    instruction: "Examina los riesgos de atribuir automáticamente la fatiga o debilidad a la edad cronológica del alumno.",
+                    tutor: "Analiza por qué se deben indagar causas médicas, nutricionales o de sobreentrenamiento sin prejuzgar.",
+                    explanation: "Asumir que la <strong>fatiga</strong> es por la <strong>edad</strong> genera <strong>riesgos</strong> de omitir patologías.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["fatiga", "edad", "riesgo", "asumir", "genera", "omitir", "patolo", "examin", "atribu", "automa"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'text',
+                    badge: "Desmitificación de medios",
+                    title: "El peligro de la inestabilidad desmedida",
+                    instruction: "Evalúa los perjuicios de imponer elementos inestables u ojos cerrados a personas con alto riesgo de caída.",
+                    tutor: "Reflexiona sobre la falta de necesidad de usar elementos acróbatas cuando falta estabilidad básica.",
+                    explanation: "Usar medios <strong>inestables</strong> en alumnos frágiles genera <strong>caídas</strong> por <strong>prejuicios</strong> metodológicos.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["inesta", "caidas", "prejui", "usar", "medios", "alumno", "fragil", "genera", "metodo", "evalua"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Negligencia en la prescripción",
+                    title: "Errores por aplicar rutinas estandarizadas",
+                    instruction: "Distingue las tres fallas metodológicas de utilizar planes genéricos sin valorar la capacidad individual.",
+                    items: [
+                        { text: "Ignorar las limitaciones articulares o antecedentes de caídas del usuario", correct: true },
+                        { text: "Proponer cargas excesivas o insuficientes por basarse solo en la edad cronológica", correct: true },
+                        { text: "Omitir la evaluación de la velocidad de marcha y el control postural previo", correct: true },
+                        { text: "Adaptar la altura de la silla según la fuerza de los miembros inferiores", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca la omisión de antecedentes, el sesgo de edad cronológica y la falta de test previo.",
+                    explanation: "Ignorar las <strong>limitaciones</strong>, guiarse por <strong>edad</strong> y omitir el <strong>control</strong> arruina la planificación."
+                },
+                {
+                    type: 'text',
+                    badge: "Análisis multifactorial",
+                    title: "Subestimación de factores ambientales en caídas",
+                    instruction: "Cuestiona la postura de atribuir las tropiezos únicamente a la falta de fuerza del adulto mayor.",
+                    tutor: "Considera el impacto de alfombras sueltas, calzado inadecuado o mala iluminación en el hogar.",
+                    explanation: "Evaluar los <strong>tropiezos</strong> exige revisar el entorno <strong>ambiental</strong> y la <strong>iluminación</strong> de la vivienda.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["tropie", "ambien", "ilumin", "evalua", "exige", "revisa", "entorn", "vivien", "cuesti", "postur"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Límites de intervención",
+                    title: "Intrusismo en presencia de patologías",
+                    instruction: "Completar la frase<br><br>El entrenador debe reconocer los límites de su práctica y realizar la __________ médica cuando el alumno presenta dolor en reposo, mareos o signos de descompensación ______________.",
+                    blanks: ["derivación", "cardiovascular"],
+                    tutor: "Recuerda la obligación ética de derivar ante señales de alarma fisiológicas.",
+                    explanation: "Implementar la <strong>derivación</strong> oportuna ante signos en el sistema <strong>cardiovascular</strong> garantiza la <strong>seguridad</strong>."
+                },
+                {
+                    type: 'text',
+                    badge: "Errores de dosificación",
+                    title: "Trabajo en zonas de fatiga neuromuscular extrema",
+                    instruction: "Señala las consecuencias de llevar las series de fuerza hasta el agotamiento total en la tercera edad.",
+                    tutor: "Contempla el deterioro inmediato del control postural y la aparición de gestos compensatorios peligrosos.",
+                    explanation: "Provocar <strong>agotamiento</strong> deforma la <strong>técnica</strong> induciendo <strong>compensaciones</strong> articulares graves.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["agotam", "tecnic", "compen", "provoc", "deform", "induci", "articu", "graves", "senala", "consec"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Evaluación del entorno",
+                    title: "Riesgos situacionales no detectados",
+                    instruction: "Reconoce los tres factores ambientales en el domicilio que incrementan el riesgo de tropiezos y caídas.",
+                    items: [
+                        { text: "Presencia de cables sueltos o alfombras sin fijación en pasillos", correct: true },
+                        { text: "Iluminación deficiente en escaleras o zonas de tránsito nocturno", correct: true },
+                        { text: "Ausencia de barras de apoyo en el baño para las transferencias", correct: true },
+                        { text: "Instalación de pasamanos firmes a ambos lados de los escalones", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Identifica cables/alfombras sueltas, mala luz en escaleras y falta de agarres en el baño.",
+                    explanation: "Corregir los <strong>cables</strong>, mejorar la <strong>iluminación</strong> y colocar <strong>barras</strong> previene accidentes domésticos."
+                },
+                {
+                    type: 'text',
+                    badge: "Ineficiencia en la progresión",
+                    title: "El sesgo de la sobreprotección constante",
+                    instruction: "Analiza el error de mantener cargas insignificantes por miedo a lesionar al adulto mayor activo.",
+                    tutor: "Aborda la falta de adaptaciones de fuerza cuando no se aplica el principio de sobrecarga progresiva.",
+                    explanation: "Caer en la <strong>sobreprotección</strong> niega el <strong>estímulo</strong> necesario provocando el <strong>estancamiento</strong>.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["sobrep", "estimu", "estanc", "caer", "niega", "necesa", "provoc", "analiz", "error", "manten"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Claridad en la prevención",
+                    title: "Mitos sobre la eliminación total de caídas",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "El entrenamiento reduce el riesgo de caída pero no elimina todos los factores externos", color: "green" },
+                        { text: "Suprimir la actividad física por completo es la mejor forma de evitar tropiezos en ancianos", color: "red" },
+                        { text: "Fortalecer los extensores de cadera y rodilla mejora la", color: "green" },
+                        { text: "El uso de calzado en chancletas es recomendado por su comodidad durante los ejercicios", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa los alcances reales del entrenamiento preventivo y el uso de calzado adecuado.",
+                    explanation: "Reconocer la <strong>prevención</strong> sin falsos mitos promueve una práctica <strong>segura</strong> y <strong>activa</strong>."
+                },
+                {
+                    type: 'text',
+                    badge: "Omisión de coordinación",
+                    title: "Desatender los cambios de dirección",
+                    instruction: "Juzga el vicio de entrenar la marcha únicamente en línea recta sin practicar giros ni esquives.",
+                    tutor: "Reflexiona sobre las exigencias reales de la vida cotidiana donde los giros son frecuentes.",
+                    explanation: "Omitir <strong>giros</strong> en el entrenamiento reduce la <strong>coordinación</strong> generando <strong>rigidez</strong> en la marcha.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["giros", "coordi", "rigide", "omitir", "entren", "reduce", "genera", "marcha", "juzga", "vicio"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                }
+            ],
+            escenarios: [
+                {
+                    type: 'text',
+                    badge: "Caso de levantamiento",
+                    title: "Persona de 74 años con falta de fuerza en miembros inferiores",
+                    instruction: "Resuelve la estrategia para mejorar la capacidad de ponerse de pie en un adulto sedentario.",
+                    tutor: "Orienta el uso inicial de la sentadilla a silla alta con asistencia de brazos antes de pasar a silla baja.",
+                    explanation: "Aplicar una <strong>estrategia</strong> progresiva para <strong>levantarse</strong> fortalece las piernas con <strong>progresión</strong>.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["estrat", "levant", "progre", "aplica", "fortal", "pierna", "resuel", "mejora", "capaci", "poners"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Inseguridad en giros",
+                    title: "Caso de 78 años con vacilación en desplazamientos",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Entrenar marchas con giros amplios y pasos organizados mejora la confianza al cambiar de dirección", color: "green" },
+                        { text: "Se debe obligar al alumno a girar bruscamente sobre un solo pie para probar su reacción", color: "red" },
+                        { text: "Utilizar referencias visuales bajas ayuda a estructurar el recorrido de forma segura", color: "green" },
+                        { text: "Si la persona siente inseguridad debe eliminarse todo trabajo de marcha del programa", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Confirma el uso de giros amplios y referencias visuales para la reeducación de la marcha.",
+                    explanation: "Practicar <strong>giros</strong> amplios con <strong>referencias</strong> visuales otorga <strong>confianza</strong> postural."
+                },
+                {
+                    type: 'text',
+                    badge: "Optimización en activos",
+                    title: "Planificación para adulto de 68 años caminante",
+                    instruction: "Precisa la incorporación de ejercicios de sobrecarga en una persona mayor físicamente activa.",
+                    tutor: "Abarca la adición de ejercicios con bandas elásticas y mancuernas ligeras sin limitarse por su edad.",
+                    explanation: "Integrar <strong>sobrecarga</strong> a la persona <strong>activa</strong> desarrolla su <strong>fuerza</strong> funcional.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["sobrec", "activa", "fuerza", "integr", "person", "desarr", "funcio", "precis", "incorp", "ejerci"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Respuesta ante síntomas",
+                    title: "Protocolo de actuación frente a mareos repentinos",
+                    instruction: "Puntualiza las tres acciones inmediatas del entrenador si el usuario manifiesta vértigo o mareo durante la sesión.",
+                    items: [
+                        { text: "Interrumpir la actividad de inmediato y facilitar una posición sentada o recostada segura", correct: true },
+                        { text: "Controlar los signos vitales y ofrecer hidratación si la persona se encuentra consciente", correct: true },
+                        { text: "Solicitar valoración médica antes de retomar cualquier estímulo físico en sesiones posteriores", correct: true },
+                        { text: "Exigir que continúe la caminata para acelerar la circulación cerebral", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa la interrupción inmediata, el control de signos y la solicitud de evaluación médica.",
+                    explanation: "<strong>Interrumpir</strong> la sesión, supervisar <strong>signos</strong> y pedir <strong>valoración</strong> protege al alumno."
+                },
+                {
+                    type: 'text',
+                    badge: "Adaptación de la marcha",
+                    title: "Dificultad para sortear obstáculos en el piso",
+                    instruction: "Dictamina el procedimiento de entrenamiento cuando el alumno tropieza al superar pequeños desniveles.",
+                    tutor: "Contempla la práctica de elevación de rodillas en el lugar y el paso sobre líneas dibujadas en el suelo.",
+                    explanation: "Ejercitar la <strong>elevación</strong> de pies ante <strong>desniveles</strong> mejora la <strong>marcha</strong> urbana.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["desniv", "elevac", "marcha", "ejerci", "pies", "ante", "mejora", "urbana", "dictam", "proced"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Manejo del equilibrio",
+                    title: "Progresión en persona con miedo a caerse",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Iniciar con ejercicios de equilibrio cerca de una barra fija o pared reduce el miedo", color: "green" },
+                        { text: "El miedo a caerse es una sensación irrelevante que no influye en la estabilidad física", color: "red" },
+                        { text: "Ofrecer apoyos seguros permite aumentar la dificultad del ejercicio sin riesgo", color: "green" },
+                        { text: "Se debe retirar todo apoyo de manera repentina para obligar al alumno a reaccionar", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa el impacto psicológico del temor a caer y el uso de apoyos de seguridad.",
+                    explanation: "Brindar <strong>apoyos</strong> estables reduce el <strong>miedo</strong> permitiendo progresiones <strong>seguras</strong>."
+                },
+                {
+                    type: 'text',
+                    badge: "Fuerza en miembros superiores",
+                    title: "Dificultad para alcanzar objetos en estantes",
+                    instruction: "Prioriza el trabajo de empuje y movilidad de hombros para recuperar la capacidad de alcance.",
+                    tutor: "Evalúa el empuje contra la pared combinado con alcances funcionales en posición sentada.",
+                    explanation: "Entrenar <strong>empuje</strong> y <strong>movilidad</strong> facilita los <strong>alcances</strong> en el hogar.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["empuje", "movili", "alcanc", "entren", "facili", "hogar", "priori", "trabaj", "hombro", "recupe"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Caso de fragilidad",
+                    title: "Adaptación para adulto con sarcopenia severa",
+                    instruction: "Determina los tres criterios de diseño del programa para un usuario frágil con marcada pérdida muscular.",
+                    items: [
+                        { text: "Iniciar con volúmenes reducidos de 1 a 2 series por ejercicio y pausas completas de descanso", correct: true },
+                        { text: "Seleccionar ejercicios con apoyo corporal o en silla para evitar la fatiga postural prematura", correct: true },
+                        { text: "Incrementar la frecuencia semanal a 2 o 3 días dando prioridad a la recuperación", correct: true },
+                        { text: "Exigir rutinas diarias de alta intensidad sin días de reposo", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca las series reducidas, el apoyo postural y la frecuencia semanal adecuada con descanso.",
+                    explanation: "Aplicar <strong>volúmenes</strong> bajos, usar <strong>apoyo</strong> e independizar la <strong>recuperación</strong> fortalece al frágil."
+                },
+                {
+                    type: 'text',
+                    badge: "Reeducación de escalones",
+                    title: "Dificultad para subir veredas y escaleras",
+                    instruction: "Establece la progresión práctica utilizando un escalón bajo con pasamanos firme.",
+                    tutor: "Explica la técnica de apoyar el pie completo sobre la plataforma y subir impulsando con la pierna delantera.",
+                    explanation: "Usar el <strong>escalón</strong> bajo sujetando el <strong>pasamanos</strong> asegura un <strong>ascenso</strong> controlado.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["escalo", "pasama", "ascens", "usar", "bajo", "sujeta", "asegur", "contro", "establ", "progre"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Autonomía en el baño",
+                    title: "Transferencia desde el inodoro",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Practicar sentadillas a silla de altura similar mejora la capacidad para usar el sanitario", color: "green" },
+                        { text: "La altura del inodoro no influye en la fuerza requerida para ponerse de pie", color: "red" },
+                        { text: "Colocar elevadores de inodoro es una adaptación ambiental útil en personas con baja fuerza", color: "green" },
+                        { text: "Se debe prohibir el uso de los brazos para levantarse del inodoro en todos los casos", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Considera la relación entre el entrenamiento de fuerza e intervenciones ambientales en el baño.",
+                    explanation: "Entrenar la <strong>sentadilla</strong> y colocar <strong>elevadores</strong> facilita la <strong>autonomía</strong> en el baño."
+                }
+            ],
+            practica: [
+                {
+                    type: 'checklist',
+                    badge: "Evaluación inicial",
+                    title: "Confección de la ficha de valoración funcional",
+                    instruction: "Coordina los tres pasos prácticos para registrar los antecedentes y capacidad motriz del adulto mayor.",
+                    items: [
+                        { text: "Volcar los datos de antecedentes médicos", correct: true },
+                        { text: "historia de caídas y medicamentos en uso", correct: true },
+                        { text: "Registrar el resultado de las pruebas de levantamiento de silla", correct: true },
+                        { text: "velocidad de marcha y equilibrio", correct: true },
+                        { text: "Establecer la línea de base y acordar los objetivos funcionales con el usuario", correct: true },
+                        { text: "Prescribir de inmediato rutinas de gimnasio comercial sin adaptar las cargas", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Selecciona la historia clínica/caídas, los test funcionales y la fijación de la línea de base.",
+                    explanation: "Anotar <strong>antecedentes</strong>, realizar <strong>pruebas</strong> y fijar la <strong>línea</strong> de base inicia el legajo."
+                },
+                {
+                    type: 'text',
+                    badge: "Ejecución de inferiores",
+                    title: "Técnica de la sentadilla a la silla",
+                    instruction: "Instruye los pasos biomecánicos para realizar el descenso y ascenso de la silla de forma segura.",
+                    tutor: "Detalla el ancho de pies, la inclinación ligera del tronco y la extensión completa de cadera y rodillas.",
+                    explanation: "Controlar el <strong>descenso</strong> y el <strong>ascenso</strong> de la <strong>silla</strong> desarrolla la fuerza de piernas.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["descen", "ascens", "silla", "contro", "desarr", "fuerza", "pierna", "instru", "pasos", "biomec"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'blanks',
+                    anyOrder: false,
+                    badge: "Trabajo de tracción",
+                    title: "Remo sentado con banda elástica",
+                    instruction: "Completar la frase<br><br>En el remo sentado con banda elástica el usuario flexiona los codos llevando la resistencia hacia el _______, manteniendo el tronco _______ y los hombros _________.",
+                    blanks: ["abdomen", "erguido", "relajados"],
+                    tutor: "Recuerda los puntos de control postural del tronco y extremidades en la tracción.",
+                    explanation: "Llevar la banda al <strong>abdomen</strong> manteniendo el tronco <strong>erguido</strong> y hombros <strong>relajados</strong> ejercita la tracción."
+                },
+                {
+                    type: 'traffic',
+                    badge: "Práctica de equilibrio",
+                    title: "Posición semitándem de pies",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "En la posición semitándem se adelanta ligeramente un pie respecto al otro manteniendo el contacto total", color: "green" },
+                        { text: "Los ojos deben cerrarse obligatoriamente desde el primer intento de la posición", color: "red" },
+                        { text: "Disponer de un apoyo fijo al alcance de la mano es indispensable para la seguridad", color: "green" },
+                        { text: "Si la persona tambalea se debe retirar el apoyo para forzar la reacción de los tobillos", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Repasa la colocación de los pies y los apoyos de resguardo en la posición semitándem.",
+                    explanation: "Practicar el <strong>semitándem</strong> con <strong>apoyo</strong> disponible mejora el <strong>control</strong> estático."
+                },
+                {
+                    type: 'text',
+                    badge: "Fortalecimiento de tobillo",
+                    title: "Elevación de talones de pie",
+                    instruction: "Prescribe el protocolo para fortalecer los flexores plantares apoyándose en una superficie firme.",
+                    tutor: "Abarca la subida lenta sobre las puntas de los pies, pausa breve arriba y bajada gradual.",
+                    explanation: "Fortalecer los <strong>flexores</strong> elevando <strong>talones</strong> en un <strong>ascenso</strong> controlado estabiliza el tobillo.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["flexor", "talone", "ascens", "fortal", "elevan", "contro", "estabi", "tobill", "prescr", "protoc"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Estructuración de sesión",
+                    title: "Organización temporal de la clase",
+                    instruction: "Compila las tres etapas consecutivas para estructurar una sesión de entrenamiento funcional segura.",
+                    items: [
+                        { text: "Entrante en calor con caminata suave y ejercicios de movilidad activa articular", correct: true },
+                        { text: "Parte principal integrando ejercicios de fuerza de piernas", correct: true },
+                        { text: "empuje", correct: true },
+                        { text: "tracción y equilibrio", correct: true },
+                        { text: "Cierre gradual con caminata de desaceleración y estiramientos suaves de baja intensidad", correct: true },
+                        { text: "Ejecución continuada de ejercicios de alta intensidad sin pausas intermedias", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Busca la entrada en calor activa, la parte principal multifacética y la vuelta a la calma.",
+                    explanation: "Estructurar la <strong>entrada</strong> en calor, la parte <strong>principal</strong> y la <strong>vuelta</strong> a la calma ordena la clase."
+                },
+                {
+                    type: 'text',
+                    badge: "Desarrollo de la marcha",
+                    title: "Caminata con inicio y detención progresiva",
+                    instruction: "Guía la ejecución de transiciones controladas entre permanecer de pie, caminar y detenerse ante la consigna.",
+                    tutor: "Ordena la marcha a velocidad cómoda y la desaceleración paulatina sin frenadas bruscas.",
+                    explanation: "Practicar <strong>transiciones</strong> al <strong>detenerse</strong> durante la <strong>marcha</strong> entrena la respuesta motriz.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["transi", "detene", "marcha", "practi", "durant", "entren", "respue", "motriz", "guia", "ejecuc"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'traffic',
+                    badge: "Ejercicios de pared",
+                    title: "Empuje contra pared para miembros superiores",
+                    instruction: "Marca afirmaciones correctas",
+                    items: [
+                        { text: "Colocarse a un paso de la pared y flexionar los codos permite fortalecer pectorales y tríceps", color: "green" },
+                        { text: "Alejar los pies excesivamente de la pared es adecuado en personas con falta de control del core", color: "red" },
+                        { text: "Mantener el tronco alineado sin hiperarquear la zona lumbar es el punto clave de control", color: "green" },
+                        { text: "El empuje contra pared está contraindicado en todos los adultos mayores de 70 años", color: "red" }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Considera la inclinación del cuerpo y el control lumbar en las flexiones de pared.",
+                    explanation: "Ejecutar el <strong>empuje</strong> contra pared manteniendo la <strong>alineación</strong> fortalece el <strong>tronco</strong>."
+                },
+                {
+                    type: 'text',
+                    badge: "Registro de evoluciones",
+                    title: "Volcado de datos en la planilla de seguimiento",
+                    instruction: "Desglosa la forma de anotar las repeticiones logradas, apoyos utilizados y la percepción del esfuerzo.",
+                    tutor: "Enseña a registrar el número de series, la necesidad de ayuda táctil y la escala de cansancio al cerrar.",
+                    explanation: "Registrar <strong>repeticiones</strong>, controlar <strong>apoyos</strong> y medir la <strong>percepción</strong> orienta la progresión.",
+                    validation: (raw) => {
+                        const v = normalizar(raw);
+                        const roots = ["repeti", "apoyos", "percep", "regist", "contro", "medir", "orient", "progre", "desglo", "forma"];
+                        return roots.filter(r => v.includes(r)).length >= 2;
+                    }
+                },
+                {
+                    type: 'checklist',
+                    badge: "Plan preventivo",
+                    title: "Cierre del programa y revisión del hogar",
+                    instruction: "Reúne las tres acciones finales para consolidar el plan preventivo de caídas del alumno.",
+                    items: [
+                        { text: "Entregar las recomendaciones de seguridad ambiental para el ordenamiento del domicilio", correct: true },
+                        { text: "Programar la reevaluación funcional al cabo de 4 a 6 semanas de entrenamiento", correct: true },
+                        { text: "Establecer los nuevos objetivos de marcha y fuerza para el siguiente período de trabajo", correct: true },
+                        { text: "Suspender todo tipo de actividad física una vez alcanzadas las primeras mejoras", correct: false }
+                    ].sort(() => Math.random() - 0.5),
+                    tutor: "Agrupa los consejos de seguridad ambiental, la fecha de reevaluación y las metas futuras.",
+                    explanation: "Dar <strong>recomendaciones</strong> ambientales, fijar <strong>reevaluación</strong> y renovar <strong>objetivos</strong> completa el programa."
+                }
+            ]
+        };
+
+let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
